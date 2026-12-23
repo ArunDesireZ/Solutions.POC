@@ -1,0 +1,156 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Diagnostics;
+using System.Linq;
+using System.ServiceProcess;
+using System.Text;
+using System.Net;
+using System.Threading.Tasks;
+
+namespace TestMultiThreadingWithBackOff
+{
+    public partial class NTService : ThreadedEntryPoint
+    {
+        private System.Threading.Timer workerTimer = null; 
+
+        public static void Main(string[] args)
+        {
+            /*EDIT: 18th January 2012
+             * As per suggestion from Blaise in his commments I have added the Debugger.Launch condition so that you 
+             * can attach a debugger to the published service when it is about to start.
+             * Note: Remember to either remove this code before you release to production or 
+             * do not release to production only in the 'Release' configuration.
+             * Ref: http://weblogs.asp.net/paulballard/archive/2005/07/12/419175.aspx
+             */
+
+#if DEBUG
+            System.Diagnostics.Debugger.Launch();
+#endif
+
+            /*EDIT: 18 January 2012
+            Below is Psuedo code for an alternative way suggested by RudolfHenning in his comment. However, I find 
+            Debugger.Launch() a better option.
+                        
+            #if DEBUG
+                //The following code is simply to ease attaching the debugger to the service to debug the startup routine
+                DateTime startTime = DateTime.Now;
+                // Waiting until debugger is attached
+                while ((!Debugger.IsAttached) && ((TimeSpan)DateTime.Now.Subtract(startTime)).TotalSeconds < 20)  
+                {
+                    RequestAdditionalTime(1000);  // Prevents the service from timeout
+                    Thread.Sleep(1000);           // Gives you time to attach the debugger
+                }
+                // increase as needed to prevent timeouts
+                RequestAdditionalTime(5000);     // for Debugging the OnStart method <- set breakpoint here,
+            #endif
+
+            */
+
+            var service = new NTService();
+
+            /* The flag Environment.UserInteractive is the key here. If its true means the app is running 
+             * in debug mode. So manually call the functions OnStart() and OnStop() else use the ServiceBase 
+             * class to handle it.*/
+            if (Environment.UserInteractive)
+            {
+                service.OnStart(args);
+                Console.WriteLine("Press any key to stop the service..");
+                Console.Read();
+                service.OnStop();
+            }
+            else
+            {
+                ServiceBase.Run(service);
+            }
+        }
+
+
+        public NTService()
+        {
+            InitializeComponent();
+            TextWriterTraceListener tr1 = new TextWriterTraceListener(System.Console.Out);
+            Debug.Listeners.Add(tr1);
+
+            TextWriterTraceListener tr2 = new TextWriterTraceListener(System.IO.File.CreateText("Console.Out.txt"));
+            Debug.Listeners.Add(tr2);            
+        }
+
+        protected override void OnStart(string[] args)
+        {
+            // Set the maximum number of concurrent connections 
+            ServicePointManager.DefaultConnectionLimit = 12;
+
+            OnStart(GetServicesinMultipleThreads().ToArray());
+
+            //Single Timer Click, Can be multiple Timer Tick by passing last 2 parameters as of 1000 MilleSecond.
+            workerTimer = new System.Threading.Timer(new System.Threading.TimerCallback(TimerTick), null, 0, System.Threading.Timeout.Infinite);
+
+            base.OnStart(args);
+        }
+
+        List<ServiceEntryPoint> GetServicesinMultipleThreads()
+        {
+                Thread1 thread1 = new Thread1();
+                // Can be read from App Configuration ConfigurationManager.AppSettings["key"]
+                thread1.MinThreadSleepInSeconds = int.Parse("10");
+
+                Thread2 thread2 = new Thread2();
+
+                Thread3 thread3 = new Thread3();
+                thread1.MinThreadSleepInSeconds = int.Parse("10");
+                thread1.MaxThreadSleepInSeconds = int.Parse("10");
+
+                Thread4 thread4 = new Thread4();
+
+                Thread5 thread5 = new Thread5();
+
+                Thread5 thread5_5 = new Thread5();
+
+            // Add all your worker roles here and they will run in their own thread
+            return new List<ServiceEntryPoint> {
+                thread1, 
+                thread2, 
+                thread3, 
+                thread4, 
+                thread5,
+                thread5_5
+            };
+        }
+
+        private void TimerTick(object state)
+        {
+            base.Run();
+        }
+
+        protected override void OnStop()
+        {
+        }
+
+        #region otherUtilities        
+        protected override void OnPause()
+        {
+        }
+
+        protected override void OnContinue()
+        {
+        }
+        protected override void OnCustomCommand(int command)
+        {
+            
+        }
+        protected virtual bool OnPowerEvent(PowerBroadcastStatus powerStatus)
+        {
+            return true;
+        }
+        protected virtual void OnSessionChange(SessionChangeDescription changeDescription)
+        {
+            
+        }
+        protected virtual void OnShutdown()
+        {
+        }
+        #endregion
+    }
+}

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30803.129
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PaymentService.Core.WebAPI", "PaymentService.Core.WebAPI.csproj", "{361E18C2-8A1E-4E22-841B-359F42C5CCD0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{361E18C2-8A1E-4E22-841B-359F42C5CCD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{361E18C2-8A1E-4E22-841B-359F42C5CCD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{361E18C2-8A1E-4E22-841B-359F42C5CCD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{361E18C2-8A1E-4E22-841B-359F42C5CCD0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2A29ADBF-6F72-4C86-98E7-880B575C2812}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,353 @@
+﻿<Window x:Class="WPF_DataGrid_Example.MainWindow"
+        xmlns:diag="clr-namespace:System.Diagnostics;assembly=WindowsBase"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:WPF_DataGrid_Example"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:converters="clr-namespace:WPF_DataGrid_Example.Converters"
+        xmlns:behaviours="clr-namespace:WPF_DataGrid_Example.Commands.Behaviours"
+        Title="MainWindow" Height="600" Width="600">
+
+        <Grid>
+        <Grid.Resources>
+            <Style x:Key="ExpanderHeaderFocusVisual">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border>                                
+                                <Rectangle SnapsToDevicePixels="true" Margin="0" Stroke="Black" StrokeDashArray="1 2" StrokeThickness="1"/>                                    
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ExpanderStyle1" TargetType="{x:Type Expander}">
+                <Setter Property="Foreground" Value="DarkViolet"/>
+                <Setter Property="Background" Value="LightGray"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                <Setter Property="BorderBrush" Value="DarkViolet"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                    <Trigger Property="Expander.IsMouseOver" Value="True">
+                        <Setter Property="Expander.IsExpanded" Value="True"/>
+                        <!--<Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type Expander}">
+                                    <ControlTemplate.Resources>
+                                        <Storyboard x:Key="Timeline1">
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00"
+                                                                            Duration="00:00:0.25"
+                                                                            Storyboard.TargetName="ExpandSite"
+                                                                            Storyboard.TargetProperty="(FrameworkElement.LayoutTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                                                <SplineDoubleKeyFrame KeyTime="00:00:0.25" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                        <Storyboard x:Key="Timeline2">
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00"
+                                                                           Duration="00:00:00.45"
+                                                                           Storyboard.TargetName="ExpandSite"
+                                                                           Storyboard.TargetProperty="(FrameworkElement.LayoutTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                                                <SplineDoubleKeyFrame KeyTime="00:00:0.45" Value="0"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </ControlTemplate.Resources>
+                                    <ContentPresenter x:Name="ExpandSite" FocusVisualStyle="{StaticResource ExpanderHeaderFocusVisual}">
+                                        <ContentPresenter.LayoutTransform>
+                                            <TransformGroup>
+                                                <ScaleTransform ScaleX="1" ScaleY="0"/>
+                                                <SkewTransform AngleX="0" AngleY="0"/>
+                                                <RotateTransform Angle="0"/>
+                                                <TranslateTransform X="0" Y="0"/>
+                                            </TransformGroup>
+                                        </ContentPresenter.LayoutTransform>
+                                    </ContentPresenter>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsExpanded" Value="True">
+                                            <Trigger.EnterActions>
+                                                <BeginStoryboard Storyboard="{StaticResource Timeline1}"/>
+                                            </Trigger.EnterActions>
+                                            <Trigger.ExitActions>
+                                                <BeginStoryboard Storyboard="{StaticResource Timeline2}"/>
+                                            </Trigger.ExitActions>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>-->
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="zoom_On_Mouse_Over" TargetType="{x:Type Grid}">
+                <!--<EventSetter Event="MouseLeave" Handler="TextBox_TextChanged"></EventSetter>
+            <EventSetter Event="MouseEnter" Handler="TextBox_TextChangedEnter"></EventSetter>-->
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Panel.ZIndex" Value="1"/>
+                        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Panel.ZIndex" Value="1"/>
+                    </Trigger>
+                    <EventTrigger RoutedEvent="UIElement.MouseEnter">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation BeginTime="0:0:0.5"
+                                                 Duration="0:0:0.9"
+                                                 From="0.5"
+                                                 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                 To="1"
+                                                 />
+                                <DoubleAnimation BeginTime="0:0:0.5"
+                                                 Duration="0:0:0.9"
+                                                 From="0.5"
+                                                 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                 To="1"
+                                                 />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Style.Triggers>
+            </Style>
+            <BooleanToVisibilityConverter x:Key="bool2vis" />            
+            <behaviours:SaveControlState x:Key="SaveState"/>
+            <behaviours:ExpenderGroupingSubject x:Key="GroupingName"/>
+            <converters:MyComparer x:Key="MyComparer"/>
+            <converters:ExpanderToBooleanConverter  x:Key="ExpanderBoolConverter"/>
+            <CollectionViewSource x:Key="MyItemsViewSource" Source="{Binding Student}">
+                    <CollectionViewSource.SortDescriptions>
+                    <!--<scm:SortDescription PropertyName="DisplayOrder" />-->
+                        <!--<scm:SortDescription PropertyName="ID" Direction="Ascending"/>
+                        <scm:SortDescription PropertyName="StudentName" Direction="Ascending"/>
+                        <scm:SortDescription PropertyName="Cource" Direction="Ascending"/>
+                        <scm:SortDescription PropertyName="Address" Direction="Ascending"/>-->
+                    </CollectionViewSource.SortDescriptions>
+                
+                    <CollectionViewSource.GroupDescriptions>
+                        <PropertyGroupDescription PropertyName="StudentName" PresentationTraceSources.TraceLevel="High" />
+                </CollectionViewSource.GroupDescriptions>
+            </CollectionViewSource>
+        </Grid.Resources>
+            <Grid>
+            <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+            <Grid>
+                <!--<Border Grid.Row="0" CornerRadius="5" BorderBrush="SteelBlue" BorderThickness="2">-->
+                    <!--<StackPanel Orientation="Vertical">-->
+                            <!--Source={StaticResource MyItemsViewSource}-->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Row="0" Grid.Column="1">
+                    <!--<Viewbox>-->
+                            <DataGrid x:Name="StudentItemsDataGrid"
+                              ItemsSource="{Binding Source={StaticResource MyItemsViewSource}}"
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              behaviours:CustomSortBehaviour.AllowCustomSort="True"
+                              VirtualizingStackPanel.IsVirtualizing="True"
+                              VirtualizingStackPanel.VirtualizationMode="Recycling"
+                              ScrollViewer.IsDeferredScrollingEnabled="True"
+                              >
+                            <DataGrid.Resources>
+                                <Style TargetType="{x:Type Expander}">
+                                    <Setter Property="IsExpanded"
+                                            Value="{Binding Path=Selector.IsSelected, RelativeSource={RelativeSource AncestorType={x:Type GroupItem}}}"/>
+                                </Style>
+                            </DataGrid.Resources>
+                                <!--AutoGenerateColumns="False"
+                              CanUserAddRows="False"-->
+                            <!--GridLinesVisibility="All"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto"
+                              AlternatingRowBackground="Gainsboro"-->
+                                <!--EnableColumnVirtualization="True"
+                        EnableRowVirtualization="True"
+                        behaviours:CustomSortBehaviour.AllowCustomSort="True"-->
+                        <!--AlternationCount="1"-->
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Sorting">
+                                    <!--<i:InvokeCommandAction Command="{Binding SortCommand}" />-->
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="ID #" 
+                                                            SortMemberPath="ID" 
+                                                            CanUserSort="True"
+                                                            >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                             <TextBox Text="{Binding Path=ID}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <!--SortMemberPath="ID" 
+                                        CanUserSort="True" 
+                                        behaviours:CustomSortBehaviour.CustomSorter="{StaticResource MyComparer}"-->
+                                    <DataGridTemplateColumn  Header="StudentName"
+                                                             SortMemberPath="StudentName" 
+                                                             CanUserSort="True"
+                                                             behaviours:CustomSortBehaviour.CustomSorter="{StaticResource MyComparer}"
+                                                             >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding Path=StudentName, Mode=TwoWay}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn  Header="Cource" 
+                                                             SortMemberPath="Cource" 
+                                                             CanUserSort="True"
+                                                             >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding Path=Cource, Mode=TwoWay}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn  Header="Address"
+                                                             SortMemberPath="Address" 
+                                                             CanUserSort="True"
+                                                             >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding Path=Address, Mode=TwoWay}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>                            
+                                <!--<DataGridTemplateColumn  Header="Copy Rows" >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="Copy Row"
+                                                        Command="{Binding DataContext.AddRowCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                                        CommandParameter="{Binding}"
+                                                        />                                            
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>-->
+                    </DataGrid.Columns>
+                                
+                                
+                    <DataGrid.GroupStyle>
+                        <GroupStyle>
+                        <GroupStyle.ContainerStyle>
+                        <Style TargetType="{x:Type GroupItem}">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="1">                                                                                    
+                                                <!--IsExpanded="{Binding Path=Items[0].ItemCount}"  Source={StaticResource SaveState},-->                                                
+                                                    <StackPanel Margin="0">                                                                
+                                                                    <Border BorderBrush="Blue" CornerRadius="5,5,5,5" BorderThickness="1" Margin="0,0,0,5">
+                                                                        <Expander Name="expanderEx" 
+                                                                                    Style="{DynamicResource ExpanderStyle1}"
+                                                                                    Margin="0,0,0,5"
+                                                                                    BorderThickness="0"
+                                                                                    Cursor="Hand"
+                                                                                    >
+                                                                            <Expander.Header>
+                                                
+                                                                                <StackPanel Orientation="Horizontal">
+                                                                                    <TextBlock Text="["/>
+                                                                                    <TextBlock Text="{Binding Path=ItemCount}"/>
+                                                                                    <TextBlock Text="-Items] "/>
+                                                                                    <TextBlock Text="{Binding Path=Name}" FontWeight="Bold">
+                                                                                    <TextBlock.Style>
+                                                                                        <Style TargetType="TextBlock">
+                                                                                            <Style.Triggers>
+                                                                                                <DataTrigger Binding="{Binding Name}" Value="{x:Null}">
+                                                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                                                </DataTrigger>
+                                                                                            </Style.Triggers>
+                                                                                        </Style>
+                                                                                    </TextBlock.Style>
+                                                                                    </TextBlock>
+                                                                                    <!--<TextBlock Text="{Binding Path=DataContext.GroupTitle, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>-->
+                                                                                </StackPanel>
+                                                                            </Expander.Header>                                                                        
+                                                                            <Border BorderThickness="0"
+                                                                                    >
+                                                                                <Grid Style="{DynamicResource zoom_On_Mouse_Over}">                                                                                
+                                                                                    <ContentControl x:Name="HeaderContent">
+                                                                                        <ContentControl.Content>
+                                                                                            <Border BorderThickness="3" BorderBrush="Blue" CornerRadius="5,5,5,5"
+                                                                                                    >
+                                                                                                <!--Visibility="{Binding ElementName=exp, Path=IsExpanded, Converter={StaticResource bool2vis}}"-->
+                                                                                                    <ItemsPresenter x:Name="ItemsPresenter"
+                                                                                                                    />
+                                                                                        </Border>
+                                                                                        </ContentControl.Content>
+                                                                                    </ContentControl>
+                                                                            </Grid>
+                                                                        </Border>
+                                                                        </Expander>
+                                                                    </Border>
+                                                            </StackPanel>                                                
+                                            </Grid>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                        </GroupStyle.ContainerStyle>
+                    </GroupStyle>
+                    </DataGrid.GroupStyle>
+
+                            <!--Sorting-->
+                    <!--<i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseDown">
+                                <i:InvokeCommandAction Command="{Binding MouseDownCommand}"  
+                                            CommandParameter="{Binding ElementName=StudentItemsDataGrid, Path=SelectedItem}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>-->
+                    <!--<i:Interaction.Behaviors>
+                        <behaviours:DataGridDataBindingBehavior />
+                    </i:Interaction.Behaviors>-->
+                    </DataGrid>
+                    <!--</Viewbox>-->
+                </Grid>
+                <Grid Grid.Row="2">
+                <TextBox Text="{Binding IdSum}" ></TextBox>
+                </Grid>
+                <!--</StackPanel>-->
+                <!--</Border>-->
+            </Grid>
+            <Border CornerRadius="5" BorderBrush="SteelBlue" Grid.Row="1" BorderThickness="2">
+            
+            <Grid >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <TextBlock Grid.Column="0" Text="Count in the table"/>
+                <TextBox Grid.Column="1"  Width="40" Text="{Binding CountInTable}" />
+                        <Button Grid.Column="2" Width="50" Content="Sort" Command="{Binding SortCommand}"/>
+                </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

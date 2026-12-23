@@ -1,0 +1,388 @@
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI
+$ git status
+fatal: not a git repository (or any of the parent directories): .git
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI
+$ git init
+Initialized empty Git repository in C:/Users/ArunKumar/source/repos/PaymentService.Core.WebAPI/.git/
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git remote add origin https://innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .config/
+        .vs/
+        Controllers/
+        Helpers/
+        Infrastructure/
+        Middleware/
+        Models/
+        PaymentService.Core.WebAPI.csproj
+        PaymentService.Core.WebAPI.csproj.user
+        PaymentService.Core.WebAPI.sln
+        Program.cs
+        Properties/
+        Startup.cs
+        appsettings.Development.json
+        appsettings.json
+        obj/
+        paymentservice.core.webapi/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git add --all
+warning: LF will be replaced by CRLF in appsettings.Development.json.
+The file will have its original line endings in your working directory
+warning: adding embedded git repository: paymentservice.core.webapi
+hint: You've added another git repository inside your current repository.
+hint: Clones of the outer repository will not contain the contents of
+hint: the embedded repository and will not know how to obtain it.
+hint: If you meant to add a submodule, use:
+hint:
+hint:   git submodule add <url> paymentservice.core.webapi
+hint:
+hint: If you added this path by mistake, you can remove it from the
+hint: index with:
+hint:
+hint:   git rm --cached paymentservice.core.webapi
+hint:
+hint: See "git help submodule" for more information.
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   .config/dotnet-tools.json
+        new file:   .vs/PaymentService.Core.WebAPI/DesignTimeBuild/.dtbcache
+        new file:   .vs/PaymentService.Core.WebAPI/DesignTimeBuild/.dtbcache.v2
+        new file:   .vs/PaymentService.Core.WebAPI/config/applicationhost.config
+        new file:   .vs/PaymentService.Core.WebAPI/v16/.suo
+        new file:   .vs/PaymentService.Core.WebAPI/v16/Server/sqlite3/db.lock
+        new file:   .vs/PaymentService.Core.WebAPI/v16/Server/sqlite3/storage.ide
+        new file:   Controllers/AuthenticateController.cs
+        new file:   Controllers/BaseController.cs
+        new file:   Controllers/IdentityServerController.cs
+        new file:   Controllers/JwtTokenController.cs
+        new file:   Controllers/PaymentServiceController.cs
+        new file:   Git Commands.txt
+        new file:   Helpers/BasicAuthenticationAttribute.cs
+        new file:   Helpers/Constants.cs
+        new file:   Helpers/HttpRequestMessageExtensions.cs
+        new file:   Helpers/PaymentCalculator.cs
+        new file:   Helpers/PaymentRequest.xml
+        new file:   Helpers/UnixTimeHelper.cs
+        new file:   Infrastructure/Swagger/SwaggerServiceExtensions.cs
+        new file:   Middleware/AddRequiredHeaderParameter.cs
+        new file:   Middleware/Swashbuckle/AnnotationsDocumentFilter.cs
+        new file:   Middleware/Swashbuckle/AuthorizationOperationFilter.cs
+        new file:   Models/Data.cs
+        new file:   Models/JwtToken.cs
+        new file:   Models/OrderDetails.cs
+        new file:   Models/OrderStatus.cs
+        new file:   Models/ResponsePaymentService.cs
+        new file:   Models/TokenState.cs
+        new file:   Models/VerifyJwtToken.cs
+        new file:   PaymentService.Core.WebAPI.csproj
+        new file:   PaymentService.Core.WebAPI.csproj.user
+        new file:   PaymentService.Core.WebAPI.sln
+        new file:   Program.cs
+        new file:   Properties/PublishProfiles/FolderProfile.pubxml
+        new file:   Properties/PublishProfiles/FolderProfile.pubxml.user
+        new file:   Properties/launchSettings.json
+        new file:   Startup.cs
+        new file:   appsettings.Development.json
+        new file:   appsettings.json
+        new file:   obj/Debug/net5.0/.NETCoreApp,Version=v5.0.AssemblyAttributes.cs
+        new file:   obj/Debug/net5.0/PaymentService.Core.WebAPI.AssemblyInfo.cs
+        new file:   obj/Debug/net5.0/PaymentService.Core.WebAPI.AssemblyInfoInputs.cache
+        new file:   obj/Debug/net5.0/PaymentService.Core.WebAPI.GeneratedMSBuildEditorConfig.editorconfig
+        new file:   obj/Debug/net5.0/PaymentService.Core.WebAPI.csprojAssemblyReference.cache
+        new file:   paymentservice.core.webapi
+
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git commit -m "Payment API code check-in"
+[master (root-commit) 2a728e4] Payment API code check-in
+ Committer: KUMAR Arun <arun.kumar2@soprasteria.com>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 46 files changed, 3061 insertions(+)
+ create mode 100644 .config/dotnet-tools.json
+ create mode 100644 .vs/PaymentService.Core.WebAPI/DesignTimeBuild/.dtbcache
+ create mode 100644 .vs/PaymentService.Core.WebAPI/DesignTimeBuild/.dtbcache.v2
+ create mode 100644 .vs/PaymentService.Core.WebAPI/config/applicationhost.config
+ create mode 100644 .vs/PaymentService.Core.WebAPI/v16/.suo
+ create mode 100644 .vs/PaymentService.Core.WebAPI/v16/Server/sqlite3/db.lock
+ create mode 100644 .vs/PaymentService.Core.WebAPI/v16/Server/sqlite3/storage.ide
+ create mode 100644 Controllers/AuthenticateController.cs
+ create mode 100644 Controllers/BaseController.cs
+ create mode 100644 Controllers/IdentityServerController.cs
+ create mode 100644 Controllers/JwtTokenController.cs
+ create mode 100644 Controllers/PaymentServiceController.cs
+ create mode 100644 Git Commands.txt
+ create mode 100644 Helpers/BasicAuthenticationAttribute.cs
+ create mode 100644 Helpers/Constants.cs
+ create mode 100644 Helpers/HttpRequestMessageExtensions.cs
+ create mode 100644 Helpers/PaymentCalculator.cs
+ create mode 100644 Helpers/PaymentRequest.xml
+ create mode 100644 Helpers/UnixTimeHelper.cs
+ create mode 100644 Infrastructure/Swagger/SwaggerServiceExtensions.cs
+ create mode 100644 Middleware/AddRequiredHeaderParameter.cs
+ create mode 100644 Middleware/Swashbuckle/AnnotationsDocumentFilter.cs
+ create mode 100644 Middleware/Swashbuckle/AuthorizationOperationFilter.cs
+ create mode 100644 Models/Data.cs
+ create mode 100644 Models/JwtToken.cs
+ create mode 100644 Models/OrderDetails.cs
+ create mode 100644 Models/OrderStatus.cs
+ create mode 100644 Models/ResponsePaymentService.cs
+ create mode 100644 Models/TokenState.cs
+ create mode 100644 Models/VerifyJwtToken.cs
+ create mode 100644 PaymentService.Core.WebAPI.csproj
+ create mode 100644 PaymentService.Core.WebAPI.csproj.user
+ create mode 100644 PaymentService.Core.WebAPI.sln
+ create mode 100644 Program.cs
+ create mode 100644 Properties/PublishProfiles/FolderProfile.pubxml
+ create mode 100644 Properties/PublishProfiles/FolderProfile.pubxml.user
+ create mode 100644 Properties/launchSettings.json
+ create mode 100644 Startup.cs
+ create mode 100644 appsettings.Development.json
+ create mode 100644 appsettings.json
+ create mode 100644 obj/Debug/net5.0/.NETCoreApp,Version=v5.0.AssemblyAttributes.cs
+ create mode 100644 obj/Debug/net5.0/PaymentService.Core.WebAPI.AssemblyInfo.cs
+ create mode 100644 obj/Debug/net5.0/PaymentService.Core.WebAPI.AssemblyInfoInputs.cache
+ create mode 100644 obj/Debug/net5.0/PaymentService.Core.WebAPI.GeneratedMSBuildEditorConfig.editorconfig
+ create mode 100644 obj/Debug/net5.0/PaymentService.Core.WebAPI.csprojAssemblyReference.cache
+ create mode 160000 paymentservice.core.webapi
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git push
+fatal: The current branch master has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin master
+
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git push origin master
+remote: HTTP Basic: Access denied
+remote: You must use a personal access token with 'read_repository' or 'write_repository' scope for Git over HTTP.
+remote: You can generate one at https://innersource.soprasteria.com/-/profile/personal_access_tokens
+fatal: Authentication failed for 'https://innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git/'
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git push https://oauth2:KoacQ-5W9LukidatiLVG@innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git
+To https://innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git
+ ! [rejected]        master -> master (fetch first)
+error: failed to push some refs to 'https://oauth2:KoacQ-5W9LukidatiLVG@innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git push https://innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git
+remote: HTTP Basic: Access denied
+remote: You must use a personal access token with 'read_repository' or 'write_repository' scope for Git over HTTP.
+remote: You can generate one at https://innersource.soprasteria.com/-/profile/personal_access_tokens
+fatal: Authentication failed for 'https://innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git/'
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/PaymentService.Core.WebAPI (master)
+$ git clone
+
+
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo
+$ git clone https://innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git
+Cloning into 'paymentservice.core.webapi'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), done.
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo
+$ touch .gitignore
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo
+$ ls
+paymentservice.core.webapi/
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo
+$ git status
+fatal: not a git repository (or any of the parent directories): .git
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo
+$ cd paymentservice.core.webapi/
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo/paymentservice.core.webapi (master)
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .config/
+        .gitignore
+        .vs/
+        Controllers/
+        Git Commands.txt
+        Helpers/
+        Infrastructure/
+        Middleware/
+        Models/
+        PaymentService.Core.WebAPI.csproj
+        PaymentService.Core.WebAPI.csproj.user
+        PaymentService.Core.WebAPI.sln
+        Program.cs
+        Properties/
+        Startup.cs
+        appsettings.Development.json
+        appsettings.json
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo/paymentservice.core.webapi (master)
+$ git add .
+warning: LF will be replaced by CRLF in appsettings.Development.json.
+The file will have its original line endings in your working directory
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo/paymentservice.core.webapi (master)
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   .config/dotnet-tools.json
+        new file:   .gitignore
+        new file:   .vs/PaymentService.Core.WebAPI/DesignTimeBuild/.dtbcache.v2
+        new file:   .vs/PaymentService.Core.WebAPI/v16/.suo
+        new file:   Controllers/AuthenticateController.cs
+        new file:   Controllers/BaseController.cs
+        new file:   Controllers/IdentityServerController.cs
+        new file:   Controllers/JwtTokenController.cs
+        new file:   Controllers/PaymentServiceController.cs
+        new file:   Git Commands.txt
+        new file:   Helpers/BasicAuthenticationAttribute.cs
+        new file:   Helpers/Constants.cs
+        new file:   Helpers/HttpRequestMessageExtensions.cs
+        new file:   Helpers/PaymentCalculator.cs
+        new file:   Helpers/PaymentRequest.xml
+        new file:   Helpers/UnixTimeHelper.cs
+        new file:   Infrastructure/Swagger/SwaggerServiceExtensions.cs
+        new file:   Middleware/AddRequiredHeaderParameter.cs
+        new file:   Middleware/Swashbuckle/AnnotationsDocumentFilter.cs
+        new file:   Middleware/Swashbuckle/AuthorizationOperationFilter.cs
+        new file:   Models/Data.cs
+        new file:   Models/JwtToken.cs
+        new file:   Models/OrderDetails.cs
+        new file:   Models/OrderStatus.cs
+        new file:   Models/ResponsePaymentService.cs
+        new file:   Models/TokenState.cs
+        new file:   Models/VerifyJwtToken.cs
+        new file:   PaymentService.Core.WebAPI.csproj
+        new file:   PaymentService.Core.WebAPI.csproj.user
+        new file:   PaymentService.Core.WebAPI.sln
+        new file:   Program.cs
+        new file:   Properties/PublishProfiles/FolderProfile.pubxml
+        new file:   Properties/PublishProfiles/FolderProfile.pubxml.user
+        new file:   Properties/launchSettings.json
+        new file:   Startup.cs
+        new file:   appsettings.Development.json
+        new file:   appsettings.json
+
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo/paymentservice.core.webapi (master)
+$ git commit
+Aborting commit due to empty commit message.
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo/paymentservice.core.webapi (master)
+$ git commit -m "Initial- Payment API COmmit"
+[master 17d331c] Initial- Payment API COmmit
+ Committer: KUMAR Arun <arun.kumar2@soprasteria.com>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 37 files changed, 2265 insertions(+)
+ create mode 100644 .config/dotnet-tools.json
+ create mode 100644 .gitignore
+ create mode 100644 .vs/PaymentService.Core.WebAPI/DesignTimeBuild/.dtbcache.v2
+ create mode 100644 .vs/PaymentService.Core.WebAPI/v16/.suo
+ create mode 100644 Controllers/AuthenticateController.cs
+ create mode 100644 Controllers/BaseController.cs
+ create mode 100644 Controllers/IdentityServerController.cs
+ create mode 100644 Controllers/JwtTokenController.cs
+ create mode 100644 Controllers/PaymentServiceController.cs
+ create mode 100644 Git Commands.txt
+ create mode 100644 Helpers/BasicAuthenticationAttribute.cs
+ create mode 100644 Helpers/Constants.cs
+ create mode 100644 Helpers/HttpRequestMessageExtensions.cs
+ create mode 100644 Helpers/PaymentCalculator.cs
+ create mode 100644 Helpers/PaymentRequest.xml
+ create mode 100644 Helpers/UnixTimeHelper.cs
+ create mode 100644 Infrastructure/Swagger/SwaggerServiceExtensions.cs
+ create mode 100644 Middleware/AddRequiredHeaderParameter.cs
+ create mode 100644 Middleware/Swashbuckle/AnnotationsDocumentFilter.cs
+ create mode 100644 Middleware/Swashbuckle/AuthorizationOperationFilter.cs
+ create mode 100644 Models/Data.cs
+ create mode 100644 Models/JwtToken.cs
+ create mode 100644 Models/OrderDetails.cs
+ create mode 100644 Models/OrderStatus.cs
+ create mode 100644 Models/ResponsePaymentService.cs
+ create mode 100644 Models/TokenState.cs
+ create mode 100644 Models/VerifyJwtToken.cs
+ create mode 100644 PaymentService.Core.WebAPI.csproj
+ create mode 100644 PaymentService.Core.WebAPI.csproj.user
+ create mode 100644 PaymentService.Core.WebAPI.sln
+ create mode 100644 Program.cs
+ create mode 100644 Properties/PublishProfiles/FolderProfile.pubxml
+ create mode 100644 Properties/PublishProfiles/FolderProfile.pubxml.user
+ create mode 100644 Properties/launchSettings.json
+ create mode 100644 Startup.cs
+ create mode 100644 appsettings.Development.json
+ create mode 100644 appsettings.json
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo/paymentservice.core.webapi (master)
+$ git push
+Enumerating objects: 54, done.
+Counting objects: 100% (54/54), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (49/49), done.
+Writing objects: 100% (53/53), 50.99 KiB | 168.00 KiB/s, done.
+Total 53 (delta 2), reused 0 (delta 0)
+To https://innersource.soprasteria.com/arun.kumar2/paymentservice.core.webapi.git
+   e2b74dd..17d331c  master -> master
+
+arunkumar@ITEM-S82404 MINGW64 ~/source/repos/payment Repo/paymentservice.core.webapi (master)

@@ -1,0 +1,42 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Diagnostics;
+
+namespace TestMultiThreadingWithBackOff
+{
+    class Thread5 : ServiceEntryPoint
+    {
+        
+        protected override int ProcessItems()
+        {
+            String a = "Arun";
+            try
+            {
+
+                if (a == "Arun")
+                {
+                    //Do WOrk
+                    while (true)
+                    {
+                        //Console.WriteLine("In Thread 2 Infinite While Loop");
+                        Trace.WriteLine("In Thread 5 Infinite While Loop");
+                        System.Threading.Thread.Sleep(100);
+                    }
+                    return 1;
+                }
+                return 0;
+            }
+            catch (Exception ex)
+            {
+
+                //Either Log these Exceptions to Database or throw the exceptions, any service Thread should not halt because of any exception.
+                //throw;
+
+                return 0;
+            }
+
+        }
+    }
+}
